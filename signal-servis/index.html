@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сигнал-Сервис — ремонт телефонов, Челябинск, Изумрудная, 7</title>
+<meta name="description" content="Ремонт телефонов, цифровой техники и компьютеров в Челябинске. Улица Изумрудная, 7. Рейтинг 5,0 в 2ГИС, 218 отзывов.">
+<!-- Демо-версия: скрыта от поисковиков. После покупки убрать эту строку. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@100..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="logo" href="#"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Сигнал-Сервис</a>
+    <nav class="nav">
+      <a href="#parts">Поломки</a>
+      <a href="#repair">Что чиним</a>
+      <a href="#how">Как обратиться</a>
+      <a href="#where">Контакты</a>
+    </nav>
+    <a class="top__btn" href="tel:+79222337335">Позвонить</a>
+  </div>
+</header>
+
+<main>
+  <!-- Первый экран: 3D-телефон крутится и разбирается при прокрутке -->
+  <section class="stage">
+    <canvas id="phone-canvas" aria-label="Смартфон, который разбирается на детали"></canvas>
+    <div id="phone-labels" class="plabels" aria-hidden="true"></div>
+
+    <div class="stage__intro wrap">
+      <div class="stage__left">
+        <p class="status" id="status"><span class="dot"></span><span id="status-text">Сверяю часы работы…</span></p>
+        <h1 class="stage__title" data-prox>Вернём<br>телефону<br><span>сигнал.</span></h1>
+      </div>
+      <div class="stage__right">
+        <p class="stage__lead">Ремонт телефонов, планшетов и компьютеров в Челябинске. Изумрудная, 7.</p>
+        <a class="btn btn--light" href="tel:+79222337335">Позвонить мастеру</a>
+        <p class="stage__hint">Листайте — телефон разберётся</p>
+      </div>
+    </div>
+
+    <div class="stage__outro wrap">
+      <h2>Разберём.<br>Найдём.<br>Починим.</h2>
+      <div class="stage__outro-r">
+        <p>Пн–Пт 10:00–19:00<br>Изумрудная, 7, первый этаж</p>
+        <a class="btn btn--light" href="tel:+79222337335">+7 922 233-73-35</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--dark" id="parts">
+    <div class="wrap">
+      <h2 class="sec__title" data-prox>Внутри телефона — пять главных деталей.</h2>
+      <div class="grid5">
+        <article class="pcard"><span>01</span><h3>Экран</h3><p>Трещины, полосы, не реагирует на касания.</p></article>
+        <article class="pcard"><span>02</span><h3>Аккумулятор</h3><p>Быстро садится, телефон выключается на холоде.</p></article>
+        <article class="pcard"><span>03</span><h3>Плата</h3><p>Не включается, не заряжается, пропала связь.</p></article>
+        <article class="pcard"><span>04</span><h3>Камера</h3><p>Размытые фото, не фокусируется, чёрный экран.</p></article>
+        <article class="pcard"><span>05</span><h3>Корпус и стекло</h3><p>Разбитое заднее стекло, вмятины, сколы.</p></article>
+      </div>
+      <p class="muted">Не знаете, что сломалось? Опишите проблему в WhatsApp — подскажут.</p>
+    </div>
+  </section>
+
+  <section class="sec sec--dark2" id="repair">
+    <div class="wrap">
+      <div class="split">
+        <h2 class="sec__title" data-prox>Телефоны, планшеты, компьютеры.</h2>
+        <ul class="list">
+          <li><b>Ремонт телефонов</b><span>популярных марок</span></li>
+          <li><b>Ремонт цифровой техники</b><span>планшеты и электроника</span></li>
+          <li><b>Ремонт компьютеров</b><span>и ноутбуков</span></li>
+          <li><b>Восстановление данных</b><span>фото, контакты, файлы</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Переход из чёрного в белый: бегущая строка марок -->
+  <section class="brands" aria-label="Марки телефонов">
+    <div class="marquee"><div class="marquee__track">
+      <span>Apple</span><span>Samsung</span><span>Xiaomi</span><span>Honor</span><span>Huawei</span><span>Realme</span><span>OPPO</span><span>OnePlus</span><span>Tecno</span><span>ASUS</span><span>LG</span><span>Fly</span>
+    </div></div>
+  </section>
+
+  <section class="sec sec--light" id="why">
+    <div class="wrap">
+      <div class="facts">
+        <a class="fact" href="https://2gis.ru/firm/70000001067258408/tab/reviews" target="_blank" rel="noopener">
+          <b data-count="5.0" data-dec="1">5,0</b><span>средняя оценка в 2ГИС, рейтинг подтверждён</span>
+        </a>
+        <a class="fact" href="https://2gis.ru/firm/70000001067258408/tab/reviews" target="_blank" rel="noopener">
+          <b data-count="218">218</b><span>отзывов от клиентов — читать →</span>
+        </a>
+        <div class="fact"><b data-count="12">12</b><span>марок телефонов в списке ремонта</span></div>
+        <div class="fact"><b data-count="3">3</b><span>способа оплаты: наличные, перевод с карты, через банк</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--light2" id="how">
+    <div class="wrap">
+      <h2 class="sec__title" data-prox>Три шага до рабочего телефона.</h2>
+      <ol class="steps">
+        <li><span>1</span><h3>Напишите или позвоните</h3><p>Расскажите, что случилось и какая у вас модель.</p></li>
+        <li><span>2</span><h3>Приезжайте</h3><p>Изумрудная, 7, первый этаж. С понедельника по пятницу, 10:00–19:00.</p></li>
+        <li><span>3</span><h3>Узнайте цену и срок</h3><p>Стоимость зависит от модели и поломки — мастер скажет точно.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec--white" id="where">
+    <div class="wrap where">
+      <div class="where__addr">
+        <div class="radar" aria-hidden="true"><span class="radar__dot"></span></div>
+        <p class="addr">Челябинск,<br>улица Изумрудная, 7</p>
+        <p class="muted">1 этаж</p>
+        <div class="row">
+          <a class="btn btn--dark" href="https://2gis.ru/firm/70000001067258408" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+          <a class="btn btn--line" href="https://yandex.ru/maps/?pt=61.263958,55.129436&z=17&l=map" target="_blank" rel="noopener">Яндекс Карты</a>
+        </div>
+        <div class="contacts">
+          <a href="tel:+79222337335">+7 922 233-73-35</a>
+          <a href="https://wa.me/79222337335">WhatsApp</a>
+          <a href="https://t.me/+79222337335">Telegram</a>
+        </div>
+      </div>
+      <table class="hours" id="hours">
+        <caption>Часы работы</caption>
+        <tr data-day="1"><td>Понедельник</td><td>10:00 – 19:00</td></tr>
+        <tr data-day="2"><td>Вторник</td><td>10:00 – 19:00</td></tr>
+        <tr data-day="3"><td>Среда</td><td>10:00 – 19:00</td></tr>
+        <tr data-day="4"><td>Четверг</td><td>10:00 – 19:00</td></tr>
+        <tr data-day="5"><td>Пятница</td><td>10:00 – 19:00</td></tr>
+        <tr data-day="6"><td>Суббота</td><td>выходной</td></tr>
+        <tr data-day="0"><td>Воскресенье</td><td>выходной</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta__card">
+      <h2>Сломался телефон?</h2>
+      <p>Напишите — ответят и подскажут, что делать.</p>
+      <div class="row row--center">
+        <a class="btn btn--light" href="https://wa.me/79222337335">Написать в WhatsApp</a>
+        <a class="btn btn--ghostlight btn--orbit" href="tel:+79222337335">Позвонить</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__row">
+    <span>© Сигнал-Сервис, Челябинск</span>
+    <span>Данные с 2ГИС, актуальность уточняйте по телефону.</span>
+    <span>3D-модель iPhone 17 Pro — <a href="https://sketchfab.com/3d-models/iphone-17-pro-4541aa8a28324b33a2baaf81d263aaec" target="_blank" rel="noopener">Ranguel</a>, лицензия <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span>
+  </div>
+  <div class="bigword" aria-hidden="true"><span>С</span><span>И</span><span>Г</span><span>Н</span><span>А</span><span>Л</span></div>
+</footer>
+
+<a class="fab" href="tel:+79222337335">Позвонить</a>
+
+<script src="main.js" defer></script>
+<script src="effects.js" defer></script>
+<script src="phone-seq.js" defer></script>
+</body>
+</html>
