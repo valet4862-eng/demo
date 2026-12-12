@@ -24,14 +24,50 @@ function load(i) {
   return img;
 }
 
+// Загрузочный экран: ждём первые NEED кадров (этого хватает, чтобы начать листать), но не дольше 10 секунд.
+const NEED = 60;
+const loader = document.getElementById('loader');
+const pctEl = document.getElementById('loader-pct');
+const hintEl = document.getElementById('loader-hint');
+const bars = loader ? loader.querySelectorAll('.loader__bars i') : [];
+const hints = ['Ищем сигнал…', 'Сигнал слабый…', 'Ловим сеть…', 'Сигнал есть'];
+let got = 0, done = !loader;
+if (loader) document.documentElement.classList.add('is-loading');
+function progress() {
+  if (done) return;
+  const p = Math.min(1, got / NEED);
+  pctEl.textContent = Math.round(p * 100);
+  bars.forEach(function (b, k) {
+    const f = Math.max(0, Math.min(1, p * 4 - k));
+    b.style.setProperty('--fill', f.toFixed(2));
+    b.classList.toggle('is-weak', f > 0 && f < 1);
+  });
+  hintEl.textContent = hints[Math.min(3, Math.floor(p * 4))];
+  if (p >= 1) finish();
+}
+function finish() {
+  if (done) return;
+  done = true;
+  pctEl.textContent = '100';
+  bars.forEach(function (b) { b.style.setProperty('--fill', '1'); b.classList.remove('is-weak'); });
+  hintEl.textContent = hints[3];
+  setTimeout(function () {
+    loader.classList.add('is-done');
+    document.documentElement.classList.remove('is-loading');
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+    setTimeout(function () { loader.remove(); }, 800);
+  }, 350);
+}
+setTimeout(finish, 10000);
+
 // Сначала первый кадр, затем остальные по порядку — чтобы прокрутка не дёргалась.
-load(0).onload = function () { draw(); stage.classList.add('is-ready'); };
+load(0).onload = function () { got++; progress(); draw(); stage.classList.add('is-ready'); };
 // Грузим по 6 кадров одновременно — 240 кадров успевают подгрузиться, пока человек смотрит первый экран.
 let next = 1;
 function preload() {
   if (next >= N) return;
   const img = load(next++);
-  img.addEventListener('load', preload, { once: true });
+  img.addEventListener('load', function () { got++; progress(); preload(); }, { once: true });
   img.addEventListener('error', preload, { once: true });
 }
 for (let k = 0; k < 6; k++) preload();

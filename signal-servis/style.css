@@ -266,3 +266,22 @@ button.pcard { font: inherit; color: inherit; text-align: left; cursor: pointer;
 
 /* Видимая рамка фокуса для управления с клавиатуры */
 a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 6px; }
+
+/* Загрузочный экран */
+html.is-loading { overflow: hidden; }
+.loader { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 14px; background: #050505; color: #fff;
+  transition: clip-path 700ms cubic-bezier(.77,0,.175,1); clip-path: inset(0 0 0 0);
+  animation: loaderSafety 0s 12s forwards; /* если скрипт не загрузился — всё равно убираем экран */ }
+@keyframes loaderSafety { to { visibility: hidden; } }
+.loader.is-done { clip-path: inset(0 0 100% 0); pointer-events: none; }
+.loader__bars { display: flex; align-items: flex-end; gap: 6px; height: 64px; margin-bottom: 10px; }
+.loader__bars i { width: 14px; border-radius: 3px; background: rgba(255,255,255,.12); position: relative; overflow: hidden; }
+.loader__bars i:nth-child(1) { height: 25%; } .loader__bars i:nth-child(2) { height: 50%; }
+.loader__bars i:nth-child(3) { height: 75%; } .loader__bars i:nth-child(4) { height: 100%; }
+.loader__bars i::after { content: ""; position: absolute; inset: 0; background: #fff; transform: scaleY(var(--fill, 0)); transform-origin: bottom; transition: transform 300ms cubic-bezier(.23,1,.32,1); }
+.loader__bars i.is-weak { animation: weak 1.2s ease-in-out infinite; }
+@keyframes weak { 50% { background: rgba(255,255,255,.28); } }
+.loader__name { font-family: var(--display); font-weight: 500; font-size: 22px; letter-spacing: -.02em; }
+.loader__pct { font-family: var(--mono); font-size: 14px; opacity: .6; font-variant-numeric: tabular-nums; }
+.loader__hint { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .4; }
+@media (prefers-reduced-motion: reduce) { .loader { transition: opacity 300ms ease; } .loader.is-done { clip-path: none; opacity: 0; } .loader__bars i.is-weak { animation: none; } }

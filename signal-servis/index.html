@@ -19,6 +19,13 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 </head>
 <body>
+<!-- Загрузочный экран: палочки сигнала заполняются, пока грузятся кадры телефона -->
+<div class="loader" id="loader" role="status" aria-label="Сайт загружается">
+  <div class="loader__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <p class="loader__name">Сигнал-Сервис</p>
+  <p class="loader__pct"><span id="loader-pct">0</span>%</p>
+  <p class="loader__hint" id="loader-hint">Ищем сигнал…</p>
+</div>
 
 <header class="top">
   <div class="wrap top__row">
