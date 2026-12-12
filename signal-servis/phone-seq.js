@@ -17,6 +17,8 @@ function load(i) {
   const img = new Image();
   img.decoding = 'async';
   img.src = src(i);
+  // Распаковываем кадр заранее, в фоне — иначе браузер делает это прямо во время прокрутки и она дёргается
+  img.addEventListener('load', function () { if (img.decode) img.decode().catch(function () {}); }, { once: true });
   img.onload = function () { if (Math.round(state.f) === i) draw(); };
   frames[i] = img;
   return img;
@@ -46,11 +48,11 @@ fetch('assets/phone/labels.json').then(function (r) { return r.json(); }).then(f
 }).catch(function () {});
 
 function layout() {
-  const dpr = Math.min(window.devicePixelRatio, 2);
+  const dpr = Math.min(window.devicePixelRatio, 1.5);
   const w = canvas.clientWidth, h = canvas.clientHeight;
   canvas.width = w * dpr; canvas.height = h * dpr;
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  g.imageSmoothingQuality = 'high';
+  g.imageSmoothingQuality = 'medium';
   // Телефон всегда по центру, текст — по краям.
   if (w >= 1000) {
     const s = Math.min(w * 0.62, h * 1.12);
@@ -79,7 +81,7 @@ function draw() {
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.clearRect(0, 0, canvas.width, canvas.height);
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  g.imageSmoothingQuality = 'high';
+  g.imageSmoothingQuality = 'medium';
   if (img) g.drawImage(img, rect.x, rect.y, rect.s, rect.s);
   if (!labels) return;
   // Подписи появляются, когда телефон разобран.
@@ -91,7 +93,21 @@ function draw() {
   });
 }
 
-window.addEventListener('resize', layout);
+// Рисуем не чаще раза за кадр экрана и только когда кадр телефона сменился
+let shown = -1, queued = false;
+function requestDraw() {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(function () {
+    queued = false;
+    const i = Math.round(state.f);
+    if (i === shown) return;
+    shown = i;
+    draw();
+  });
+}
+
+window.addEventListener('resize', function () { shown = -1; layout(); });
 layout();
 
 gsap.registerPlugin(ScrollTrigger);
@@ -99,6 +115,6 @@ const tl = gsap.timeline({
   scrollTrigger: { trigger: stage, start: 'top top', end: '+=280%', scrub: 1, pin: true },
   defaults: { ease: 'none' },
 });
-tl.to(state, { f: N - 1, duration: 1, onUpdate: draw }, 0)
+tl.to(state, { f: N - 1, duration: 1, onUpdate: requestDraw }, 0)
   .to('.stage__intro', { opacity: 0, y: -30, duration: 0.12 }, 0.06)
   .fromTo('.stage__outro', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.12 }, 0.86);

@@ -6,6 +6,10 @@
 <title>Сигнал-Сервис — ремонт телефонов, Челябинск, Изумрудная, 7</title>
 <meta name="description" content="Ремонт телефонов, цифровой техники и компьютеров в Челябинске. Улица Изумрудная, 7. Рейтинг 5,0 в 2ГИС, 218 отзывов.">
 <!-- Демо-версия: скрыта от поисковиков. После покупки убрать эту строку. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Сигнал-Сервис — ремонт телефонов в Челябинске">
+<meta property="og:description" content="Ремонт телефонов, планшетов и компьютеров. Изумрудная, 7.">
+<meta property="og:image" content="assets/phone/f001.webp">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,13 +64,19 @@
     <div class="wrap">
       <h2 class="sec__title" data-prox>Внутри телефона — пять главных деталей.</h2>
       <div class="grid5">
-        <article class="pcard"><span>01</span><h3>Экран</h3><p>Трещины, полосы, не реагирует на касания.</p></article>
-        <article class="pcard"><span>02</span><h3>Аккумулятор</h3><p>Быстро садится, телефон выключается на холоде.</p></article>
-        <article class="pcard"><span>03</span><h3>Плата</h3><p>Не включается, не заряжается, пропала связь.</p></article>
-        <article class="pcard"><span>04</span><h3>Камера</h3><p>Размытые фото, не фокусируется, чёрный экран.</p></article>
-        <article class="pcard"><span>05</span><h3>Корпус и стекло</h3><p>Разбитое заднее стекло, вмятины, сколы.</p></article>
+        <button type="button" class="pcard" data-fix="0" aria-pressed="false"><span>01</span><h3>Экран</h3><p>Трещины, полосы, не реагирует на касания.</p></button>
+        <button type="button" class="pcard" data-fix="1" aria-pressed="false"><span>02</span><h3>Аккумулятор</h3><p>Быстро садится, телефон выключается на холоде.</p></button>
+        <button type="button" class="pcard" data-fix="2" aria-pressed="false"><span>03</span><h3>Плата</h3><p>Не включается, не заряжается, пропала связь.</p></button>
+        <button type="button" class="pcard" data-fix="3" aria-pressed="false"><span>04</span><h3>Камера</h3><p>Размытые фото, не фокусируется, чёрный экран.</p></button>
+        <button type="button" class="pcard" data-fix="4" aria-pressed="false"><span>05</span><h3>Корпус и стекло</h3><p>Разбитое заднее стекло, вмятины, сколы.</p></button>
       </div>
-      <p class="muted">Не знаете, что сломалось? Опишите проблему в WhatsApp — подскажут.</p>
+      <p class="muted">Нажмите на деталь — покажем, что с ней делает мастер.</p>
+      <div class="diag" id="diag" aria-live="polite" hidden>
+        <div class="diag__head"><h3 id="diag-title"></h3><span class="diag__time">срок и цену скажет мастер</span></div>
+        <ol class="diag__steps" id="diag-steps"></ol>
+        <p class="diag__tools" id="diag-tools"></p>
+        <a class="btn btn--light" href="tel:+79222337335">Позвонить и узнать цену</a>
+      </div>
     </div>
   </section>
 
@@ -172,5 +182,6 @@
 <script src="main.js" defer></script>
 <script src="effects.js" defer></script>
 <script src="phone-seq.js" defer></script>
+<script src="diag.js" defer></script>
 </body>
 </html>
